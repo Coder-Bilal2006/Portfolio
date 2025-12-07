@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilal Ahmed Rana | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #121212;
+            color: #fff;
+            font-size: 18px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 3D Background */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            position: relative;
+            animation: fadeInUp 1.5s ease-out;
+            background: url('https://via.placeholder.com/1500x800') no-repeat center center/cover;
+            color: #fff;
+            border-bottom: 5px solid #00d4ff;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+        }
+
+        .hero p {
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: #00d4ff;
+            color: #121212;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #121212;
+            color: #00d4ff;
+        }
+
+        /* Sections */
+        .section {
+            max-width: 1100px;
+            margin: 100px auto;
+            padding: 60px 30px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            font-size: 36px;
+            text-align: center;
+            color: #00d4ff;
+        }
+
+        /* Project List */
+        .projects ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .projects li {
+            background: #333;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 8px;
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .projects li:hover {
+            background: #00d4ff;
+            color: #121212;
+            transform: translateY(-5px);
+        }
+
+        .projects i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        /* Media Query for Mobile */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cta-button {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+
+            .navbar a {
+                margin: 10px;
+                font-size: 16px;
+            }
+
+            .projects ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .projects li {
+                width: 80%;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="navbar">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="hero">
+        <h1>Bilal Ahmed Rana</h1>
+        <p>Computer Science Student | Backend Developer | Software Developer</p>
+        <a href="#about" class="cta-button">Learn More About Me</a>
+    </div>
+
+    <div id="about" class="section about">
+        <h2>About Me</h2>
+        <p>Hi. My name is Bilal Ahmed Rana. I am a Computer Science student at UMT, specializing in backend development. I have expertise in C++ with a focus on Object-Oriented Programming, Data Structures, and Algorithms.</p>
+    </div>
+
+    <div id="projects" class="section projects">
+        <h2>My Projects</h2>
+        <ul>
+            <li>
+                <i class="bi bi-bar-chart"></i>
+                <h3>Inventory Management System</h3>
+                <p>A system to track inventory and manage stocks for businesses.</p>
+            </li>
+            <li>
+                <i class="bi bi-cart"></i>
+                <h3>E-commerce Backend</h3>
+                <p>Backend system to manage products, orders, and customers for an e-commerce platform.</p>
+            </li>
+            <li>
+                <i class="bi bi-kanban"></i>
+                <h3>Task Management System</h3>
+                <p>A project and task management tool for businesses and individuals.</p>
+            </li>
+            <li>
+                <i class="bi bi-chat-left-dots"></i>
+                <h3>Real-time Chat Application</h3>
+                <p>Chat application with real-time messaging and group features.</p>
+            </li>
+            <li>
+                <i class="bi bi-pencil"></i>
+                <h3>Online Exam System</h3>
+                <p>A platform to create and manage online exams with automatic grading.</p>
+            </li>
+            <li>
+                <i class="bi bi-wallet"></i>
+                <h3>Expense Tracker</h3>
+                <p>An app to track and manage personal expenses and budgets.</p>
+            </li>
+            <li>
+                <i class="bi bi-file-earmark-check"></i>
+                <h3>Customer Feedback System</h3>
+                <p>A system for collecting and analyzing customer feedback.</p>
+            </li>
+            <li>
+                <i class="bi bi-magic"></i>
+                <h3>Personalized Recommendation Engine</h3>
+                <p>A recommendation engine that suggests content based on user behavior.</p>
+            </li>
+            <li>
+                <i class="bi bi-graph-up"></i>
+                <h3>Portfolio Management System</h3>
+                <p>A system to track and manage investments such as stocks and real estate.</p>
+            </li>
+            <li>
+                <i class="bi bi-grid"></i>
+                <h3>Business Dashboard</h3>
+                <p>A customizable dashboard to track business metrics and performance.</p>
+            </li>
+        </ul>
+    </div>
+
+    <div id="skills" class="section skills">
+        <h2>Skills</h2>
+        <ul>
+            <li><i class="bi bi-code-slash"></i>Programming: C++ (OOP, DSA)</li>
+            <li><i class="bi bi-cpu"></i> Algorithm Development</li>
+            <li><i class="bi bi-file-earmark-spreadsheet"></i> MS Office Suite - Expert Level</li>
+            <li><i class="bi bi-brush"></i> Graphic Designing & Logo Making</li>
+        </ul>
+    </div>
+
+    <div id="contact" class="section contact">
+        <h2>Contact Me</h2>
+        <p>📞 <b>Phone:</b> 03257737539</p>
+        <p>📧 <b>Email:</b> <a href="mailto:itxbilal211@gmail.com" style="color: red;">itxbilal211@gmail.com</a></p>
+        <p>💼 <b>Freelance Profile:</b> <a href="https://www.peopleperhour.com/freelancer/bilal-rana-c-backend-developer-ms-office-zyywwmny" target="_blank" style="color: #00d4ff;">View my profile on PeoplePerHour</a></p>
+        <p>🔗 <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/bilal-rana-807999348" target="_blank" style="color: #00d4ff;">Connect with me on LinkedIn</a></p>
+    </div>
+
+    <script>
+        // 3D Background Animation
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.getElementById("canvas-container").appendChild(renderer.domElement);
+
+        const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+        const material = new THREE.MeshStandardMaterial({ color: 0x00d4ff, wireframe: true });
+        const torusKnot = new THREE.Mesh(geometry, material);
+        scene.add(torusKnot);
+
+        const light = new THREE.PointLight(0xffffff);
+        light.position.set(20, 20, 20);
+        scene.add(light);
+
+        camera.position.z = 50;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            torusKnot.rotation.x += 0.01;
+            torusKnot.rotation.y += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>
